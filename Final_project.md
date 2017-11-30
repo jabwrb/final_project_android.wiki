@@ -497,5 +497,6 @@ ndbno: 01128
 # Presentation Video
 
 # APK
+https://github.com/jabwrb/final_project_android/releases/download/1.0/nutridiary-v1.0.apk
 
 # Test summary
