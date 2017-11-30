@@ -507,7 +507,7 @@ TODO
 https://github.com/jabwrb/final_project_android/releases/download/v1.0/nutridiary-v1.0.apk
 
 # Test summary
-TODO
+<img src="https://github.com/jabwrb/final_project_android/blob/master/wiki/coverage.png">
 
 # Upload app ขึ้น Play Store
 T _ T
