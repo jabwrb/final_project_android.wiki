@@ -6,7 +6,13 @@
 * สามารถแชร์มื้ออาหารที่กิน
 
 # Design
-TODO
+ออกแบบตามหลัก Material design โดยใช้สีเขียวเป็นหลัก
+
+<img src="https://github.com/jabwrb/final_project_android/blob/master/wiki/home.png" width="320">
+<img src="https://github.com/jabwrb/final_project_android/blob/master/wiki/my_food.png" width="320">
+<img src="https://github.com/jabwrb/final_project_android/blob/master/wiki/create_food.png" width="320">
+<img src="https://github.com/jabwrb/final_project_android/blob/master/wiki/add_to_diary.png" width="320">
+<img src="https://github.com/jabwrb/final_project_android/blob/master/wiki/search.png" width="320">
 
 # APIs
 ## USDA NDB API
@@ -502,3 +508,8 @@ https://github.com/jabwrb/final_project_android/releases/download/v1.0/nutridiar
 
 # Test summary
 TODO
+
+# Upload app ขึ้น Play Store
+T _ T
+
+<img src="https://i.imgur.com/wna6r5N.png">
