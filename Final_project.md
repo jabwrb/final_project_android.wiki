@@ -503,13 +503,10 @@ ndbno: 01128
 # Presentation Video
 TODO
 
-# APK
-https://github.com/jabwrb/final_project_android/releases/download/v1.0/nutridiary-v1.0.apk
+# Download
+<a href='https://play.google.com/store/apps/details?id=com.jabwrb.nutridiary&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1'><img alt='Get it on Google Play' src='https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png' width="323"/></a>
+
+APK: https://github.com/jabwrb/final_project_android/releases/download/v1.0/nutridiary-v1.0.apk
 
 # Test summary
 <img src="https://github.com/jabwrb/final_project_android/blob/master/wiki/coverage.png">
-
-# Upload app ขึ้น Play Store
-T _ T
-
-<img src="https://i.imgur.com/wna6r5N.png">
