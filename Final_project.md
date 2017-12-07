@@ -8,10 +8,29 @@
 # Design
 ออกแบบตามหลัก Material design โดยใช้สีเขียวเป็นหลัก
 
+### Home
+**หน้าหลักของแอปพลิเคชั่น** แสดงข้อมูลโภชนาการ (แคลอรี่, ไขมัน, คาร์โบไฮเดรต, โปรตีน) ที่รับประทานในวันนั้นๆ และอาหารที่รับประทานในแต่ละมื้อ
+
 <img src="https://github.com/jabwrb/final_project_android/blob/master/wiki/home.png" width="320">
+
+### My Food
+**หน้าอาหารของผู้ใช้** แสดงอาหารที่ผู้ใช้สร้างเองหรือเคยรับประทาน
+
 <img src="https://github.com/jabwrb/final_project_android/blob/master/wiki/my_food.png" width="320">
+
+### Create/Edit Food
+**หน้าสร้าง/แก้ไขอาหาร** มีการจัดลำดับข้อมูลที่ต้องกรอกให้เหมือนกับฉลากโภชนาการ เพื่อความสะดวกในการกรอกข้อมูล
+
 <img src="https://github.com/jabwrb/final_project_android/blob/master/wiki/create_food.png" width="320">
+
+### Add to Diary
+**หน้าเพิ่มอาหารลงไดอารี่** ผู้ใช้ใส่จำนวนหน่วยที่บริโภคและเลือกมื้ออาหารที่ต้องการจะเพิ่ม มีการแสดงผลรวมโภชนาการโดยออกแบบให้มีรูปร่างคล้ายคลึงกับฉลากโภชนาการ
+
 <img src="https://github.com/jabwrb/final_project_android/blob/master/wiki/add_to_diary.png" width="320">
+
+### Search
+**หน้าค้นหาอาหาร** แสดงอาหารที่ผู้ใช้ค้นหา
+
 <img src="https://github.com/jabwrb/final_project_android/blob/master/wiki/search.png" width="320">
 
 # APIs
@@ -21,7 +40,7 @@ https://api.nal.usda.gov/ndb/
 ```
 ### Search
 
-**Request**
+* **Request**
 ```
 https://api.nal.usda.gov/ndb/search/?format=JSON&api_key=ktIgvwf5tYCjIL7sdYWiQ43In5R2o8CTUOK4LJIP&ds=Standard%20Reference&sort=r&max=50&q=egg
 
@@ -33,7 +52,7 @@ max: 50
 q: egg
 ```
 
-**Response**
+* **Response**
 ```
 {
   "list": {
@@ -403,7 +422,7 @@ q: egg
 
 ### Nutrient Report
 
-**Request**
+* **Request**
 ```
 https://api.nal.usda.gov/ndb/nutrients/?format=JSON&api_key=ktIgvwf5tYCjIL7sdYWiQ43In5R2o8CTUOK4LJIP&nutrients=208&nutrients=204&nutrients=205&nutrients=203&nutrients=606&nutrients=601&nutrients=307&nutrients=291&nutrients=269&ndbno=01128
 
@@ -413,7 +432,7 @@ nutrients: 203, 204, 205, 208, 269, 291, 307, 601, 606
 ndbno: 01128
 ```
 
-**Response**
+* **Response**
 ```
 {
   "report": {
@@ -508,5 +527,113 @@ https://youtu.be/976ckplomTY
 
 APK: https://github.com/jabwrb/final_project_android/releases/download/v1.0/nutridiary-v1.0.apk
 
-# Test summary
+# Testing
+## Unit Test
+### sumOf150and200CaloriesShouldEquals350
+* **Input:** มื้ออาหาร ประกอบด้วย อาหาร 150 cal (1.5 serves) และอาหาร 350 cal (1 serve)
+* **Expected output:** Total calories เท่ากับ 350
+
+### totalCaloriesOfEmptyMealShouldEquals0
+* **Input:** มื้ออาหารที่ไม่มีอาหาร
+* **Expected output:** Total calories เท่ากับ 0
+
+### sumOf16dot49985and20dot1234FatShouldEquals36dot62325
+* **Input:** มื้ออาหาร ประกอบด้วย อาหาร fat 10.9999 หน่วย (1.5 serves) และอาหาร fat 20.1234 หน่วย (1 serve)
+* **Expected output:** Total fat เท่ากับ 350
+
+### totalFatOfEmptyMealShouldEquals0
+* **Input:** มื้ออาหารที่ไม่มีอาหาร
+* **Expected output:** Total fat เท่ากับ 0
+
+### sumOf16dot49985and20dot1234CarbsShouldEquals36dot62325
+* **Input:** มื้ออาหาร ประกอบด้วย อาหาร carbs 10.9999 หน่วย (1.5 serves) และอาหาร carbs 20.1234 หน่วย (1 serve)
+* **Expected output:** Total carbohydrates เท่ากับ 350
+
+### totalCarbsOfEmptyMealShouldEquals0
+* **Input:** มื้ออาหารที่ไม่มีอาหาร
+* **Expected output:** Total carbohydrates เท่ากับ 0
+
+### sumOf16dot49985and20dot1234ProteinShouldEquals36dot62325
+* **Input:** มื้ออาหาร ประกอบด้วย อาหาร protein 10.9999 หน่วย (1.5 serves) และอาหาร protein 20.1234 หน่วย (1 serve)
+* **Expected output:** Total protein เท่ากับ 350
+
+### totalProteinOfEmptyMealShouldEquals0
+* **Input:** มื้ออาหารที่ไม่มีอาหาร
+* **Expected output:** Total protein เท่ากับ 0
+
+## UI Test
+### test 0
+* Date picker เปลี่ยนเป็นวันที่ 12 December 2017
+* จะต้องเจอ 12 DEC 2017
+
+### test 1
+* Create food ใส่ข้อมูลครบ
+* จะต้องเจอ 00 Food, 100g, 500 cal ใน RecyclerView เป็นตัวแรก
+
+### test 2
+* Create food ไม่ใส่ Name
+* จะต้องเจอ info_missed_error
+
+### test 3
+* Create food ไม่ใส่ Calories
+* จะต้องเจอ info_missed_error
+
+### test 4
+* Create food ไม่ใส่ Serving Size Unit
+* จะต้องเจอ info_missed_error
+
+### test 5
+* Create food ไม่ใส่ Serving Size Measurement
+* จะต้องเจอ info_missed_error
+
+### test 6
+* Create food Name กับ Brand ซ้ำ
+* จะต้องเจอ duplicate_food_error
+
+### test 7
+* Add to diary เพิ่ม 00 Food, 2.5 serves, มื้อ Breakfast
+* จะต้องเจอ 00 Food, 250 g, 1250 ใน RecyclerView เป็นตัวแรก
+* รวมทั้งหมด 1250 calories
+
+### test 8
+* Add to diary เพิ่ม 00 Food, 1.0 serve, มื้อ Lunch
+* จะต้องเจอ 00 Food, 100 g,500 ใน RecyclerView เป็นตัวแรก
+* รวมทั้งหมด 500 calories
+
+### test 9
+* Add to diary เพิ่ม 00 Food, 1.0 serve, มื้อ Dinner
+* จะต้องเจอ 00 Food, 100 g,500 ใน RecyclerView เป็นตัวแรก
+* รวมทั้งหมด 500 calories
+
+### test 10
+* Add to diary เพิ่ม 00 Food, 1.0 serve, มื้อ Snack
+* จะต้องเจอ 00 Food, 100 g,500 ใน RecyclerView เป็นตัวแรก
+* รวมทั้งหมด 500 calories
+
+### test 11
+* Add to diary ไม่ใส่ amount
+* จะต้องเจอ amount_missed_error
+
+### test 12
+* Delete Food Entry ของ Breakfast ตัวแรก
+* จะต้องเจอ deleted
+
+### test 13
+* Search "egg" เพิ่ม Bread, egg, 1.0 serve มื้อ Breakfast
+* จะต้องเจอ Bread, egg, 100 g, 287
+* รวมทั้งหมด 287 calories
+
+### test 14
+* Edit food เปลี่ยน Name เป็น 00 My Food
+* จะต้องเจอ จะต้องเจอ 00 My Food, 100g, 500 cal ใน RecyclerView เป็นตัวแรก
+
+### test 15
+* Date picker ลบ 1 วัน
+* จะต้องเจอ 11 Dec 2017
+
+### test 16
+* Date picker เพิ่ม 1 วัน
+* จะต้องเจอ 12 Dec 2017
+
+## Coverage
 <img src="https://github.com/jabwrb/final_project_android/blob/master/wiki/coverage.png">
